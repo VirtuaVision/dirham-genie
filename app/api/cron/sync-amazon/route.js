@@ -4,7 +4,6 @@ import { isAdminLoggedIn } from "@/lib/auth";
 import { fetchProductsByAsins, searchProductsByKeyword, rankBestProducts, chunkArray } from "@/lib/amazon";
 import { sendEmail } from "@/lib/email";
 import { notifyDealAlertSubscribers } from "@/lib/notifyDealAlerts";
-import { notifyPushSubscribers } from "@/lib/pushNotify";
 import slugify from "slugify";
 
 // The pacing added below (to avoid Amazon's Creators API rate limit) adds
@@ -380,7 +379,6 @@ async function discoverNewDeals(startedAt) {
             // about right away, rather than waiting for them to browse in.
             if (inserted) {
               notifyDealAlertSubscribers(inserted).catch(() => {});
-              notifyPushSubscribers(inserted).catch(() => {});
             }
           } catch (err) {
             discoveryErrors += 1;
